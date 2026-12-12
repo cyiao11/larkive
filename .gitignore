@@ -1,0 +1,24 @@
+# Dependencies and tool caches
+node_modules/
+.npm/
+*.tsbuildinfo
+
+# Personal data must never live in this repo. larkive refuses to write an
+# archive inside a git work tree; these patterns are a second line of defense.
+larkive-archive/
+*.sqlite
+*.sqlite-*
+*.db
+lark-im-resources/
+.lark-cli/
+.privacy-denylist
+
+# Local environment
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code personal settings
+.claude/settings.local.json

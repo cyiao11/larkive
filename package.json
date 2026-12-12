@@ -1,0 +1,48 @@
+{
+  "name": "larkive",
+  "version": "0.1.0",
+  "description": "Back up Feishu and Lark chats, media, Minutes, and docs to your computer. Browse and search the archive offline.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyiao11/larkive.git"
+  },
+  "homepage": "https://github.com/cyiao11/larkive#readme",
+  "bugs": {
+    "url": "https://github.com/cyiao11/larkive/issues"
+  },
+  "keywords": [
+    "feishu",
+    "lark",
+    "larksuite",
+    "backup",
+    "export",
+    "chat-history",
+    "minutes",
+    "archive",
+    "local-first"
+  ],
+  "bin": {
+    "larkive": "src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "larkive": "node src/cli.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@larksuite/cli": "1.0.100"
+  },
+  "allowScripts": {
+    "@larksuite/cli": true
+  }
+}

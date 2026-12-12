@@ -1,0 +1,10 @@
+name: 功能建议 / Feature request
+description: larkive 应该能做的事。Something larkive should do.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想做什么 / What you want to do
+      description: 你想完成的事，以及现在卡在哪里。The task you are trying to finish, and what gets in the way today.
+    validations:
+      required: true

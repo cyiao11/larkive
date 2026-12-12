@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全问题 / Security report
+    url: https://github.com/cyiao11/larkive/security/advisories/new
+    about: 私下报告漏洞，不要发在公开的 issue 里。Report a vulnerability privately, not in a public issue.

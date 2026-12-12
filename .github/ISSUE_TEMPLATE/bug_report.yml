@@ -1,0 +1,28 @@
+name: 问题报告 / Bug report
+description: larkive 哪里出了问题。Something in larkive did not work.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue 所有人都能看到。不要贴你的消息、人名、ID、token，也不要贴你自己备份的截图。
+
+        Issues are public. Do not paste messages, names, ids, tokens, or screenshots of your own archive.
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 你运行的命令、你预期的结果、实际的结果。The command you ran, what you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: larkive doctor 的输出 / Output of larkive doctor
+      description: 贴之前删掉你的应用 ID（以 cli_ 开头）。Remove your app id (it starts with cli_) before you post it.
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: 系统 / System
+      description: 系统、Node.js 版本，用的是飞书还是 Lark。Your system, Node.js version, and Feishu or Lark.
+      placeholder: Windows 11, Node.js 22.18, 飞书
