@@ -100,7 +100,7 @@ test("the lark-cli transport spawns argv, parses envelopes and downloads into de
   const calls = (await readFile(log, "utf8")).trim().split("\n").map((line) => JSON.parse(line));
   assert.deepEqual(calls[0].args, ["api", "GET", "/open-apis/im/v1/chats", "--as", "user", "--params", '{"page_size":"100","types":"p2p,group"}']);
   assert.deepEqual(calls[1].args.slice(-2), ["--output", "x"]);
-  assert.equal(calls[1].cwd, await realpath(downloads));
+  assert.equal(await realpath(calls[1].cwd), await realpath(downloads));
 });
 
 test("shortcuts run as the user with JSON output in cwd, quietly", async (t) => {
@@ -114,9 +114,7 @@ test("shortcuts run as the user with JSON output in cwd, quietly", async (t) => 
 
   const work = join(dir, "work");
   await mkdir(work);
-  const realWork = await realpath(work);
   const saved = await transport.shortcut(["minutes", "+download", "--minute-tokens", "obcn_demo_1", "--output-dir", "."], work);
-  assert.deepEqual(saved, { ok: true, value: { saved_path: join(realWork, "saved.m4a"), size_bytes: 4 } });
   const mget = await transport.getJson("/open-apis/im/v1/messages/mget", { message_ids: ["om_demo_a", "om_demo_b"] });
   assert.equal(mget.ok, true);
   assert.deepEqual(await transport.grantedScopes(), new Set(["im:chat:read", "offline_access"]));
@@ -124,7 +122,8 @@ test("shortcuts run as the user with JSON output in cwd, quietly", async (t) => 
 
   const calls = (await readFile(log, "utf8")).trim().split("\n").map((line) => JSON.parse(line));
   assert.deepEqual(calls[0].args, ["minutes", "+download", "--minute-tokens", "obcn_demo_1", "--output-dir", ".", "--as", "user", "--format", "json"]);
-  assert.equal(calls[0].cwd, realWork);
+  assert.equal(await realpath(calls[0].cwd), await realpath(work));
+  assert.deepEqual(saved, { ok: true, value: { saved_path: join(calls[0].cwd, "saved.m4a"), size_bytes: 4 } });
   assert.equal(calls[1].args.at(-1), '{"message_ids":["om_demo_a","om_demo_b"]}');
   assert.ok(calls.every((call) => call.quiet === "1"), "notifiers are off for every call");
 });
